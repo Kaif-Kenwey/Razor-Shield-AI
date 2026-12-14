@@ -1,0 +1,28 @@
+# RazorShield AI - synthetic-data judging environment.
+# Free SQLite files are local to an instance; the seed is restored after a restart.
+services:
+  - type: web
+    name: razorshield-ai-kaif
+    runtime: node
+    plan: free
+    branch: judge-demo-deploy
+    buildCommand: NODE_ENV=development bun install --frozen-lockfile && bun run db:generate && NODE_ENV=production bun run build
+    startCommand: mkdir -p db && bunx prisma db push && bun run db:seed && exec bun run start --hostname 0.0.0.0 --port "${PORT:-10000}"
+    healthCheckPath: /api/system/health
+    envVars:
+      - key: DATABASE_URL
+        value: "file:../db/judge-demo.db"
+      - key: NODE_VERSION
+        value: "22"
+      - key: BUN_VERSION
+        value: "1.3.4"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: TZ
+        value: UTC
+      - key: RAZORSHIELD_PUBLIC_DEMO
+        value: "1"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: LLM_CONFIG_SECRET
+        generateValue: true
