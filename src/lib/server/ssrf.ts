@@ -146,6 +146,12 @@ function blockedReason(ip: string): string | null {
  * success; throws UrlGuardError with a human-readable reason otherwise.
  */
 export async function assertSafeLlmUrl(raw: string, opts: UrlGuardOptions = {}): Promise<URL> {
+  // Public judge deployments only use the built-in heuristic investigator.
+  // Reject all operator-supplied outbound model endpoints before DNS or fetch.
+  if (process.env.RAZORSHIELD_PUBLIC_DEMO === "1") {
+    throw new UrlGuardError("External AI endpoints are disabled in the public synthetic-data demo. The built-in investigator is available.");
+  }
+
   let url: URL;
   try {
     url = new URL(raw.trim());
