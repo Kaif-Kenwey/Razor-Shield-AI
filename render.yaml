@@ -6,7 +6,8 @@ services:
     runtime: node
     plan: free
     branch: judge-demo-deploy
-    buildCommand: NODE_ENV=development bun install --frozen-lockfile && bun run db:generate && NODE_ENV=production bun run build
+    autoDeployTrigger: off
+    buildCommand: NODE_ENV=development bun install --frozen-lockfile && NODE_ENV=development bun add --exact next@16.4.6 && bun run db:generate && NODE_ENV=production bun run build
     startCommand: mkdir -p db && bunx prisma db push && bun run db:seed && exec bun run start --hostname 0.0.0.0 --port "${PORT:-10000}"
     healthCheckPath: /api/system/health
     envVars:
