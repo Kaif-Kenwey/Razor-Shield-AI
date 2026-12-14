@@ -58,6 +58,11 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${plexSans.variable} ${plexMono.variable} antialiased bg-surface-0 text-foreground`}
       >
+        {process.env.RAZORSHIELD_PUBLIC_DEMO === "1" && (
+          <div role="note" className="border-b border-line bg-surface-2 px-4 py-2 text-center text-xs text-slate-300">
+            <strong className="text-cyan-300">PUBLIC DEMO</strong> · Use synthetic transactions only. Submitted demo records are shared. Investigator: built-in heuristic (external AI disabled).
+          </div>
+        )}
         <Providers>{children}</Providers>
         <Toaster />
       </body>
